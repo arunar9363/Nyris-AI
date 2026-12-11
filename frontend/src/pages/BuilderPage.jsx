@@ -72,13 +72,13 @@ export default function BuilderPage() {
   if (result) return <ResumeResult result={result} onBack={() => { setResult(null); goTo(1) }} />
 
   return (
-    <div className="page-spacing mx-auto max-w-7xl sm:px-6">
-      <WorkflowHeader title="Resume Builder" description="Auto-fill a draft from your resume or start with your own details. Edit each section beside the preview, then save the layout you want to send." />
+    <div className="page-spacing mx-auto">
+      <WorkflowHeader title="Build your resume" description="Bring an old resume or start with a blank page. Edit each section and see how it looks as you go." />
       <WorkflowSteps steps={steps} step={step} onStepChange={goTo} busy={busy} />
       <form onSubmit={advance}>
         <fieldset disabled={working} className="min-w-0">
           {step === 0 && <section className="card mx-auto max-w-4xl space-y-3 p-3.5 sm:space-y-5 sm:p-7">
-            <h2 className="text-lg font-semibold sm:text-xl">How do you want to start?</h2>
+            <h2 className="text-lg font-semibold sm:text-xl">Start your draft</h2>
             <div className="grid gap-2 sm:grid-cols-2">
               <button type="button" aria-pressed={start === 'import'} disabled={uploading} className="resume-choice" onClick={() => setStart('import')}>
                 <span className="flex items-center gap-2 font-semibold"><Upload size={16} aria-hidden="true" /> Upload or paste a resume</span>

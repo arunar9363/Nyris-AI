@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, ExternalLink, FileText } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import SampleResume from '../components/SampleResume'
 import { getResumeProfile, resumeLayouts, resumeProfiles, sectionLabels } from '../data/resumeGuide'
 
@@ -26,18 +26,15 @@ export default function ResumeLibraryPage() {
   const chooseLayout = value => setParams({ profile: profile.id, layout: value }, { replace: true })
 
   return (
-    <div className="page-spacing mx-auto max-w-6xl sm:px-6 sm:py-14">
-      <header className="max-w-2xl">
-        <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium sm:mb-3 sm:gap-2 sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-          <FileText size={17} aria-hidden="true" /> Resume examples
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-5xl" style={{ color: 'var(--text-primary)' }}>Choose a resume structure</h1>
-        <p className="mt-2 text-sm leading-relaxed sm:mt-4 sm:text-base sm:leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          See what to put first for your situation, then use the same section order in the Builder or Optimizer.
-        </p>
+    <div className="page-spacing mx-auto sm:py-14">
+      <header className="page-heading">
+        <div>
+          <h1 className="page-title">Resume examples</h1>
+          <p className="mt-2 max-w-xl text-base text-[var(--text-secondary)]">Choose the example that’s closest to your situation. Switch layouts to see how the same experience reads on the page.</p>
+        </div>
       </header>
 
-      <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-7 sm:gap-2" aria-label="Applicant profiles">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Career stage">
         {resumeProfiles.map(item => (
           <button key={item.id} type="button" className="resume-choice min-h-8 text-xs sm:min-h-0 sm:py-2 sm:text-sm" aria-pressed={item.id === profile.id}
             onClick={() => chooseProfile(item.id)}>{item.name}</button>
@@ -61,8 +58,8 @@ export default function ResumeLibraryPage() {
             <p className="mt-3 text-sm" style={{ color: 'var(--text-muted)' }}>{profile.length}. Include the sections you can substantiate.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link className="btn-primary" to={'/builder?' + buildSearch}>Use in Builder <ArrowRight size={15} aria-hidden="true" /></Link>
-            <Link className="btn-secondary" to={'/optimizer?' + buildSearch}>Use in Optimizer</Link>
+            <Link className="btn-primary" to={'/builder?' + buildSearch}>Build with this layout <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className="btn-secondary" to={'/optimizer?' + buildSearch}>Tailor to a job</Link>
           </div>
         </aside>
 
@@ -85,7 +82,7 @@ export default function ResumeLibraryPage() {
       </div>
 
       <section className="mt-5 sm:mt-10">
-        <h2 className="text-lg font-semibold sm:text-2xl" style={{ color: 'var(--text-primary)' }}>Before you submit</h2>
+        <h2 className="section-heading" style={{ color: 'var(--text-primary)' }}>Before you submit</h2>
         <div className="mt-2.5 grid gap-2 sm:mt-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
           <div className="card p-3.5 sm:p-5">
             <h3 className="font-semibold" style={{ color: 'var(--text-primary)' }}>Check the document text</h3>

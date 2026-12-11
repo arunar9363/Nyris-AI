@@ -98,8 +98,8 @@ export default function OptimizerPage() {
   if (result) return <ResumeResult result={result} onBack={() => { setResult(null); goTo(3) }} />
 
   return (
-    <div className="page-spacing mx-auto max-w-7xl sm:px-6">
-      <WorkflowHeader title="Resume Optimizer" description="Add the job posting and your resume. Review the auto-filled details, tailor your evidence, and edit the draft before exporting." />
+    <div className="page-spacing mx-auto">
+      <WorkflowHeader title="Tailor your resume to a job" description="Paste the job posting and add your resume. Review how your experience fits the role, then edit the draft before you download it." />
       <WorkflowSteps steps={steps} step={step} onStepChange={goTo} busy={busy} />
       <form onSubmit={advance}>
         <fieldset disabled={working} className="min-w-0">

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-const getStoredTheme = () => localStorage.getItem('nyris_theme') || 'dark'
+const getStoredTheme = () => localStorage.getItem('nyris_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
 const useUIStore = create((set, get) => ({
   theme: getStoredTheme(),

@@ -1,24 +1,15 @@
+import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  FileEdit, Target, TrendingUp, AlertCircle, CheckCircle,
-  Linkedin, Github, Globe, Star, Send, MessageSquare, MessageSquarePlus,
+  CheckCircle, ArrowUpRight,
+  Star, Send, MessageSquare, MessageSquarePlus,
   Bug, Lightbulb, Heart, User2, ThumbsUp, AudioLines
 } from 'lucide-react'
 import arunPhoto from '../assets/images/arun.png'
 import api, { responseMessage } from '../lib/api'
-import drxLogo from '../assets/logos/drxlogo.png';
-import synidLogo from '../assets/logos/synidlogo.png';
-
-const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0 } }
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
-
-const solutions = [
-  { icon: FileEdit, title: 'Job Description Optimizer', desc: 'Tailor your resume wording to the job using your documented experience as the source.' },
-  { icon: Target, title: 'Keyword Matching', desc: 'Compare the terms in the job description with the text in your resume.' },
-  { icon: TrendingUp, title: 'ATS Checker', desc: 'Audit extracted resume text and compare evidence against required and preferred job qualifications.' },
-  { icon: CheckCircle, title: 'Resume Layouts', desc: 'Choose a single-column layout and export a text-based PDF, Word document, or plain text.' },
-]
+import drxLogo from '../assets/logos/drxlogo.png'
+import studyDeskLogo from '../assets/logos/studydesk.png'
 
 const FEEDBACK_TYPES = [
   { value: 'suggestion', label: 'Suggestion', icon: Lightbulb, color: '#f59e0b' },
@@ -135,7 +126,7 @@ function FeedbackForm({ onNewFeedback }) {
             >
               <CheckCircle size={28} style={{ color: '#10b981' }} />
             </motion.div>
-            <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Thank you! 🎉</h4>
+            <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Thanks for writing in.</h4>
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
               Your feedback has been published below.
             </p>
@@ -340,310 +331,70 @@ export default function AboutPage() {
   }
 
   return (
-    <div className="overflow-hidden">
-      {/* Hero */}
-      <section className="relative overflow-hidden px-3 py-8 text-center sm:px-4 sm:py-24">
-        <div className="absolute inset-0 bg-mesh" />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgb(var(--accent-blue-rgb) / .06), transparent)' }} />
-        <motion.div initial="hidden" animate="show" variants={container} className="relative z-10 max-w-3xl mx-auto">
-          {/* <motion.div variants={fadeUp} className="mb-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold sm:mb-6 sm:gap-2 sm:px-3 sm:py-1.5"
-            style={{ background: 'rgb(var(--accent-blue-rgb) / .1)', borderColor: 'rgb(var(--accent-blue-rgb) / .25)', color: 'var(--accent-blue)' }}>
-          
-          </motion.div> */}
-          <motion.h1 variants={fadeUp} className="mb-3 text-[1.75rem] font-bold leading-tight sm:mb-6 sm:text-5xl" style={{ color: 'var(--text-primary)' }}>
-            Built for Job Seekers.<br />
-            <span className="text-gradient">Powered by Groq AI.</span>
-          </motion.h1>
-          <motion.p variants={fadeUp} className="text-sm leading-relaxed sm:text-lg sm:leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Nyris is a AI platform that eliminates the frustration of resume tailoring.
-            We built it because we've been there spending hours on a resume, only to hear nothing back. Resume optimization shouldn't be a black box or a guessing game. With Nyris, you get an ATS-optimized resume in minutes, so you can focus on preparing for interviews and landing your dream job.
-          </motion.p>
-        </motion.div>
-      </section>
+    <div className="page-spacing mx-auto">
+      <header className="about-columns mb-6 border-b border-[var(--border)] pb-6 sm:mb-8 sm:pb-8">
+        <h1 className="page-title">About Nyris</h1>
+        <p className="max-w-prose self-center text-base text-[var(--text-secondary)] sm:text-lg">
+          I built Nyris to give job seekers a place to work through their resumes, from choosing what goes first to finding the right words for a project or a past role.
+        </p>
+      </header>
 
-      {/* Problem Statement */}
-      <section className="px-3 py-6 sm:px-4 sm:py-20" style={{ background: 'var(--bg-secondary)' }}>
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={container}>
-            <motion.div variants={fadeUp} className="mb-2 flex items-center gap-2 sm:mb-4 sm:gap-3">
-        
-              <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: '#ef4444' }}>The Problem</p>
-            </motion.div>
-            <motion.h2 variants={fadeUp} className="section-heading mb-2 text-xl sm:mb-4 sm:text-4xl">Preparing a readable resume</motion.h2>
-            <motion.p variants={fadeUp} className="max-w-2xl text-sm sm:text-lg" style={{ color: 'var(--text-secondary)' }}>
-              Recruiting systems extract information from resume files. Readable text, clear section headings, and a consistent timeline make it easier to see how your experience fits the role.
-            </motion.p>
-          </motion.div>
+      <section className="about-columns border-b border-[var(--border)] pb-7 sm:pb-10">
+        <h2 className="section-heading">From first draft to application</h2>
+        <div className="max-w-prose space-y-3 text-[var(--text-secondary)]">
+          <p>Look at a resume from someone at a similar career stage. Then build your own, or bring an older resume and compare it with the job posting.</p>
+          <p>Use the ATS check to review the extracted text. If a bullet feels vague, the writing review can help you decide where to add a concrete example or a result.</p>
+          <Link to="/resume-library" className="text-link">Browse resume examples <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
       </section>
 
-      {/* Solution */}
-      <section className="px-3 py-6 sm:px-4 sm:py-20" style={{ background: 'var(--bg-secondary)' }}>
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={container}>
-            <motion.p variants={fadeUp} className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#10b981' }}>
-              Our Solution
-            </motion.p>
-            <motion.h2 variants={fadeUp} className="section-heading mb-3 text-xl sm:mb-12 sm:text-4xl">How Nyris AI Solves This</motion.h2>
-            <motion.div variants={container} className="grid gap-2.5 sm:gap-6 md:grid-cols-2">
-              {solutions.map(({ icon: Icon, title, desc }) => (
-                <motion.div key={title} variants={fadeUp} className="card p-3 sm:p-6">
-                  <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-lg sm:mb-4 sm:h-10 sm:w-10 sm:rounded-2xl"
-                    style={{ background: 'rgb(var(--accent-blue-rgb) / .1)' }}>
-                    <Icon size={14} className="sm:h-[18px] sm:w-[18px]" style={{ color: 'var(--accent-blue)' }} />
-                  </div>
-                  <h3 className="mb-1 text-sm font-bold sm:mb-2 sm:text-base" style={{ color: 'var(--text-primary)' }}>{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{desc}</p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+      <section className="about-columns py-7 sm:py-10">
+        <div>
+          <img src={arunPhoto} alt="Arun Pratap Singh" width={160} height={160} loading="lazy"
+            className="aspect-square w-[120px] rounded-lg object-cover sm:w-52" />
+          <h2 className="section-heading mt-4">Arun Pratap Singh</h2>
+          <p className="mt-2 text-[var(--text-secondary)]">Software engineer and creator of Nyris</p>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a className="text-link" href="https://arunps-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a>
+            <a className="text-link" href="https://github.com/arunar9363" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="text-link" href="https://www.linkedin.com/in/arun-pratap-singh-944491292" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h3 className="section-heading mb-4">Other projects</h3>
+          <ul>
+            <li>
+              <a className="workspace-link" href="https://doctorcare-x.vercel.app/" target="_blank" rel="noreferrer">
+                <img src={drxLogo} alt="" className="h-8 w-8 shrink-0 object-contain" />
+                <span className="flex-1"><strong>DoctorXCare</strong><span className="mt-1 block text-sm text-[var(--text-secondary)]">Health information and plain-language lab report explanations.</span></span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a className="workspace-link" href="https://studydesk-eng.onrender.com/" target="_blank" rel="noreferrer">
+                <img src={studyDeskLogo} alt="" className="h-8 w-8 shrink-0 object-contain" />
+                <span className="flex-1"><strong>StudyDesk</strong><span className="mt-1 block text-sm text-[var(--text-secondary)]">An engineering interview prep workspace with handbooks, study roadmaps, and a daily planner.</span></span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a className="workspace-link" href="https://mac-jlzf.onrender.com/" target="_blank" rel="noreferrer">
+                <AudioLines size={20} className="mx-1.5" aria-hidden="true" />
+                <span className="flex-1"><strong>MAC Wellbeing Check-ins</strong><span className="mt-1 block text-sm text-[var(--text-secondary)]">A Python project for sentiment analysis across text, audio, and video.</span></span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* ── USE CASE SECTION ── */}
-      <section className="px-3 py-6 sm:px-4 sm:py-20">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={container}>
-            <motion.p variants={fadeUp} className="text-sm font-semibold uppercase tracking-widest mb-3"
-              style={{ color: 'var(--accent-blue)' }}>Real Use Cases</motion.p>
-            <motion.h2 variants={fadeUp} className="section-heading mb-2 text-xl sm:mb-4 sm:text-4xl">
-              Who Is Nyris Built For?
-            </motion.h2>
-            <motion.p variants={fadeUp} className="mb-3 max-w-2xl text-sm sm:mb-12 sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-              Students, career changers, and experienced candidates can choose the section order that makes their strongest evidence easy to find.
-            </motion.p>
-
-            <motion.div variants={container} className="grid gap-2.5 sm:gap-5 md:grid-cols-2">
-
-              {/* Use Case 1 */}
-              <motion.div variants={fadeUp} className="card p-3 sm:p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm sm:h-9 sm:w-9 sm:rounded-xl sm:text-lg"
-                    style={{ background: 'rgb(var(--accent-blue-rgb) / .1)' }}>🎓</div>
-                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                    Students and New Graduates
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  Put your expected graduation date, relevant class projects, and internships near the top. Use bullets that describe what you contributed and what you learned or delivered.
-                </p>
-              </motion.div>
-
-              {/* Use Case 2 */}
-              <motion.div variants={fadeUp} className="card p-3 sm:p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm sm:h-9 sm:w-9 sm:rounded-xl sm:text-lg"
-                    style={{ background: 'rgb(var(--accent-purple-rgb) / .1)' }}>💼</div>
-                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                    The Career Switcher
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  You're moving from one domain to another maybe from IT support to software development,
-                  or from a non-tech role to a data role. Your experience is transferable but your resume
-                  doesn't show it. Nyris reads the job description, understands what they want,
-                  and rewrites your existing resume to highlight exactly the parts that matter for that role.
-                </p>
-              </motion.div>
-
-              {/* Use Case 3 */}
-              <motion.div variants={fadeUp} className="card p-3 sm:p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm sm:h-9 sm:w-9 sm:rounded-xl sm:text-lg"
-                    style={{ background: 'rgba(16,185,129,0.1)' }}>⚡</div>
-                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                    The Mass Applicant
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  Keep a complete record of your roles and achievements. Tailor each application by choosing the evidence that best supports the responsibilities in that posting.
-                </p>
-              </motion.div>
-
-              {/* Use Case 4 */}
-              <motion.div variants={fadeUp} className="card p-3 sm:p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm sm:h-9 sm:w-9 sm:rounded-xl sm:text-lg"
-                    style={{ background: 'rgba(245,158,11,0.1)' }}>🔍</div>
-                  <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                    The Self-Doubter
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  Use the ATS checker to confirm that key sections and contact details can be read from the document. Compare the extracted text with the target job description.
-                </p>
-              </motion.div>
-
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Developer profile */}
-      <section className="px-3 py-6 sm:px-4 sm:py-24" style={{ background: 'var(--bg-secondary)' }}>
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={container}>
-            <motion.h2 variants={fadeUp} className="section-heading mb-3 text-center text-xl sm:mb-12 sm:text-4xl">Meet the Developer</motion.h2>
-
-            <motion.div variants={fadeUp} className="card p-3.5 sm:p-8 md:p-10">
-              <div className="flex flex-col items-start gap-3 sm:items-center sm:gap-8 md:flex-row md:items-start">
-                <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:gap-4">
-                  <div className="h-[84px] w-[84px] overflow-hidden rounded-2xl sm:h-36 sm:w-36 sm:rounded-3xl">
-                    <img src={arunPhoto} alt="Arun Pratap Singh" width={144} height={144} loading="lazy"
-                      className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex gap-1.5 sm:gap-3">
-                    <a href="https://www.linkedin.com/in/arun-pratap-singh-944491292" target="_blank" rel="noreferrer"
-                      aria-label="Arun Pratap Singh on LinkedIn"
-                      className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:-translate-y-0.5"
-                      style={{ background: 'rgb(var(--accent-blue-rgb) / .12)', color: 'var(--accent-blue)' }}>
-                      <Linkedin size={15} />
-                    </a>
-                    <a href="https://github.com/arunar9363" target="_blank" rel="noreferrer"
-                      aria-label="Arun Pratap Singh on GitHub"
-                      className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:-translate-y-0.5"
-                      style={{ background: 'rgba(148,163,184,0.1)', color: 'var(--text-secondary)' }}>
-                      <Github size={15} />
-                    </a>
-                    <a href="https://arunps-portfolio.vercel.app/" target="_blank" rel="noreferrer"
-                      aria-label="Arun Pratap Singh’s portfolio"
-                      className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:-translate-y-0.5"
-                      style={{ background: 'rgba(16,185,129,0.1)', color: '#10b981' }}>
-                      <Globe size={15} />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex-1 min-w-0 w-full">
-                  <h3 className="mb-1 text-lg font-bold sm:text-2xl" style={{ color: 'var(--text-primary)' }}>
-                    Arun Pratap Singh
-                  </h3>
-                  <p className="mb-2 text-[13px] font-medium sm:mb-5 sm:text-sm" style={{ color: 'var(--accent-blue)' }}>
-                    AI Developer &amp; Software Engineer
-                  </p>
-
-                  <p className="mb-3 text-sm leading-relaxed sm:mb-5" style={{ color: 'var(--text-secondary)' }}>
-                    I build full-stack applications that put AI to work in everyday tasks. My work spans interface design,
-                    backend APIs, and model integration. I created Nyris to help job seekers tailor resumes to specific roles
-                    and review ATS readiness before applying.
-                  </p>
-
-                  {/* Notable Projects */}
-                  <div className="mb-1 space-y-2 sm:mb-6 sm:space-y-3">
-                    <h4 className="text-sm font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>Selected Projects</h4>
-
-                    {/* DoctorXCare */}
-                    <a href="https://doctorcare-x.vercel.app/" target="_blank" rel="noreferrer"
-                      className="flex items-start gap-2 rounded-lg border p-2.5 transition-all duration-200 hover:-translate-y-0.5 sm:gap-3 sm:rounded-xl sm:p-4"
-                      style={{ borderColor: 'var(--border)', background: 'var(--bg-primary)', textDecoration: 'none', display: 'flex' }}
-                      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(6,182,212,0.35)'}
-                      onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border)'}
-                    >
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-base"
-                        style={{ background: 'rgba(6,182,212,0.12)' }}><img src={drxLogo} alt="DoctorXCare" className="h-5 w-5 object-contain sm:h-7 sm:w-7" /></div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>DoctorXCare</span>
-                        </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          An AI-powered health information platform for exploring symptoms, understanding lab reports in plain
-                          language, tracking health information, and finding nearby doctors.
-                        </p>
-                      </div>
-                    </a>
-
-                    {/* SYNID AI */}
-                    <a href="https://synidai.onrender.com" target="_blank" rel="noreferrer"
-                      className="flex items-start gap-2 rounded-lg border p-2.5 transition-all duration-200 hover:-translate-y-0.5 sm:gap-3 sm:rounded-xl sm:p-4"
-                      style={{ borderColor: 'var(--border)', background: 'var(--bg-primary)', textDecoration: 'none', display: 'flex' }}
-                      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(139,92,246,0.35)'}
-                      onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border)'}
-                    >
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-base"
-                        style={{ background: 'rgba(139,92,246,0.12)' }}><img src={synidLogo} alt="SYNID AI" className="h-5 w-5 object-contain sm:h-7 sm:w-7" /></div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>SYNID AI</span>
-                        </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          A self-hosted chat assistant with multiple AI models, customizable assistant behavior, and streaming
-                          responses. Conversation history is stored in the operator's own database.
-                        </p>
-                      </div>
-                    </a>
-
-                    <a href="https://mac-jlzf.onrender.com/" target="_blank" rel="noreferrer"
-                      className="flex items-start gap-2 rounded-lg border p-2.5 transition-all duration-200 hover:-translate-y-0.5 sm:gap-3 sm:rounded-xl sm:p-4"
-                      style={{ borderColor: 'var(--border)', background: 'var(--bg-primary)' }}
-                      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(16,185,129,0.35)'}
-                      onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border)'}
-                    >
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                        style={{ background: 'rgba(16,185,129,0.12)', color: '#10b981' }}>
-                        <AudioLines size={17} aria-hidden="true" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>MAC - Your Wellbeing Check-ins</span>
-                        </div>
-                        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                          A Python pipeline that analyzes sentiment and emotion across text, audio, and video.
-                          It coordinates modality-specific agents and summarizes their findings.
-                        </p>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── FEEDBACK SECTION ── */}
-      <section className="px-3 py-6 sm:px-4 sm:py-20" style={{ background: 'var(--bg-secondary)' }}>
-        <div className="max-w-4xl mx-auto">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={container}>
-            <motion.p variants={fadeUp} className="text-sm font-semibold uppercase tracking-widest mb-3 text-center"
-              style={{ color: 'var(--accent-blue)' }}>Community</motion.p>
-            <motion.h2 variants={fadeUp} className="section-heading mb-2 text-center text-xl sm:mb-3 sm:text-4xl">
-              Your Feedback Matters
-            </motion.h2>
-            <motion.p variants={fadeUp} className="mb-4 text-center text-sm sm:mb-12 sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-              Share a suggestion, report a bug, or just say hi we read every message.
-            </motion.p>
-
-            {/* Form */}
-            <motion.div variants={fadeUp} className="mb-5 sm:mb-12">
-              <FeedbackForm onNewFeedback={handleNewFeedback} />
-            </motion.div>
-
-            {/* Public List */}
-            <motion.div variants={fadeUp}>
-              {feedbackLoading ? (
-                <div className="space-y-4">
-                  {[1, 2].map((i) => (
-                    <div key={i} className="card p-5">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 rounded-full shimmer" />
-                        <div className="space-y-1.5">
-                          <div className="shimmer h-3 w-24 rounded" />
-                          <div className="shimmer h-2.5 w-16 rounded" />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="shimmer h-3 rounded w-full" />
-                        <div className="shimmer h-3 rounded w-3/4" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : feedbackError ? <p className="resume-error" role="alert">{feedbackError}</p> : (
-                <PublicFeedbackList feedbacks={feedbacks} />
-              )}
-            </motion.div>
-          </motion.div>
+      <section className="border-t border-[var(--border)] pt-7 sm:pt-10" aria-labelledby="feedback-title">
+        <h2 id="feedback-title" className="section-heading mb-5">Feedback</h2>
+        <div className="about-columns">
+          <FeedbackForm onNewFeedback={handleNewFeedback} />
+          {feedbackLoading ? <p role="status">Loading feedback…</p> : feedbackError ?
+            <p className="resume-error" role="alert">{feedbackError}</p> :
+            <PublicFeedbackList feedbacks={feedbacks} />}
         </div>
       </section>
     </div>

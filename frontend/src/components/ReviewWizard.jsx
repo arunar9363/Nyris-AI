@@ -6,14 +6,14 @@ import { reviewResume } from '../store/resumeStore'
 const steps = ['Add resume', 'Check reading order', 'Set review focus']
 const options = {
   ats: {
-    title: 'ATS Checker',
-    description: 'Audit the extracted resume, find evidence for job requirements, and prioritize your next edits.',
+    title: 'Check your resume for ATS',
+    description: 'See which sections a hiring system can read and where your resume covers the job requirements.',
     action: 'Run ATS checks',
     progress: 'Checking sections, contact details, and job terms…',
   },
   roaster: {
-    title: 'Resume Roaster',
-    description: 'Review your bullets for clear actions, scope, outcomes, and relevance to the job.',
+    title: 'Review your resume writing',
+    description: 'Find vague bullets and see where to explain what you did, how you did it, or what changed.',
     action: 'Review resume',
     progress: 'Reviewing the resume and prioritizing edits…',
   },
@@ -65,7 +65,7 @@ export default function ReviewWizard({ tool, Result }) {
   }
 
   return (
-    <div className="page-spacing mx-auto max-w-6xl sm:px-6">
+    <div className="page-spacing mx-auto">
       <WorkflowHeader title={configuration.title} description={configuration.description} />
       {showReport ? <Result result={run.result} previous={run.previous} onReset={() => { setShowReport(false); goTo(1) }} /> : (
         <>

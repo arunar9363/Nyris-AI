@@ -4,7 +4,7 @@ import { FileText, Search, Star, Trash2 } from 'lucide-react'
 import useResumeStore from '../store/resumeStore'
 import { SkeletonCard } from '../components/ui'
 
-const types = { optimized: 'Optimized', built: 'Built', ats_check: 'ATS check', roasted: 'Roast' }
+const types = { optimized: 'Optimized', built: 'Built', ats_check: 'ATS check', roasted: 'Writing review' }
 
 export default function HistoryPage() {
   const { history, historyLoading, historyError, fetchHistory, toggleFavorite, deleteResume } = useResumeStore()
@@ -31,9 +31,14 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="page-spacing mx-auto max-w-4xl sm:px-6">
-      <h1 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--text-primary)' }}>Saved results</h1>
-      <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>Open or download any of your 50 most recent saved items.</p>
+    <div className="page-spacing mx-auto">
+      <header className="page-heading">
+        <div>
+          <h1 className="page-title">Saved work</h1>
+          <p className="mt-2 text-[var(--text-secondary)]">Your most recent resumes and reports, up to 50 items.</p>
+        </div>
+        <Link to="/dashboard" className="text-link">Back to dashboard</Link>
+      </header>
 
       <div className="my-3 flex flex-col gap-2 min-[380px]:flex-row sm:my-6 sm:gap-3">
         <div className="relative min-w-0 flex-1">
@@ -55,8 +60,8 @@ export default function HistoryPage() {
       </div> : historyLoading ? (
         <div className="space-y-3">{['first', 'second', 'third'].map(key => <SkeletonCard key={key} lines={2} />)}</div>
       ) : visible.length ? (
-        <ul className="space-y-2 sm:space-y-3">
-          {visible.map(item => <li key={item._id} className="card flex items-center gap-1.5 p-2.5 sm:gap-3 sm:p-4">
+        <ul className="row-list">
+          {visible.map(item => <li key={item._id} className="flex items-center gap-2 px-3 py-3 sm:gap-4 sm:px-5">
             <FileText size={16} className="shrink-0 text-brand sm:h-[19px] sm:w-[19px]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <Link className="block truncate font-medium hover:underline" to={'/history/' + item._id} style={{ color: 'var(--text-primary)' }}>{item.title}</Link>

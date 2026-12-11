@@ -26,11 +26,11 @@ export default function ResumeResult({ result, onBack, backLabel = 'Edit resume 
   }
 
   return (
-    <div className="page-spacing mx-auto max-w-6xl space-y-3 sm:space-y-4 sm:px-6 sm:py-9">
+    <div className="page-spacing mx-auto space-y-3 sm:space-y-4 sm:py-9">
       <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-4">
         <div>
           {onBack && <button type="button" onClick={onBack} className="btn-ghost mb-1 pl-0 sm:mb-3"><ArrowLeft size={15} /> {backLabel}</button>}
-          <h1 className="text-2xl font-semibold sm:text-3xl" style={{ color: 'var(--text-primary)' }}>Your resume</h1>
+          <h1 className="page-title" style={{ color: 'var(--text-primary)' }}>Your resume</h1>
           <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
             {tailoring?.mode === 'source' ? 'Your wording is preserved in the selected layout and section order.'
               : tailoring?.mode === 'ai' ? 'Review the suggested wording and verify each claim before exporting.'
@@ -70,7 +70,7 @@ export default function ResumeResult({ result, onBack, backLabel = 'Edit resume 
                 </li>)}
               </ul>
               {!!terms.length && <section>
-                <h2 className="font-medium">Evidence for job terms</h2>
+                <h2 className="font-medium">How your experience matches the posting</h2>
                 <ul className="mt-2 space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                   {terms.map(term => <li key={term.term}>
                     <strong>{term.term}</strong> · {term.status === 'in-context' ? 'In a contribution' : term.status === 'mentioned' ? 'Mentioned' : 'To review'}

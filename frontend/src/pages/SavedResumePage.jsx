@@ -24,13 +24,16 @@ export default function SavedResumePage() {
     return () => controller.abort()
   }, [id])
 
-  if (result?.optimizedHtml) return <ResumeResult result={result} onBack={goBack} backLabel="Back to history" />
+  if (result?.optimizedHtml) return <ResumeResult result={result} onBack={goBack} backLabel="Back to saved work" />
 
   return (
-    <div className="page-spacing mx-auto max-w-6xl">
+    <div className="page-spacing mx-auto">
+      <header className="page-heading">
+        <h1 className="page-title">{result?.title || "Saved report"}</h1>
+        <Link to="/history" className="text-link">Back to saved work</Link>
+      </header>
       {!result && !error && <p role="status" style={{ color: 'var(--text-secondary)' }}>Loading saved result…</p>}
       {error && <p className="resume-error" role="alert">{error}</p>}
-      <Link to="/history" className="btn-secondary my-4">Back to history</Link>
       {result?.type === 'ats_check' && <ATSResult result={{ ...result.report, score: result.atsScore }} />}
       {result?.type === 'roasted' && <RoastResult result={result.roastContent || {}} />}
     </div>
